@@ -15,7 +15,7 @@ const FB = {
 };
 const ADMIN_UID = "RzmhYB8ndpbslZ982ufSluTlxNG3";
 const WHATSAPP = "573003840905";
-const PRECIO = "";                 // ej.: "19 USD al mes". Vacío = «consulta el precio por WhatsApp»
+const PRECIO = "15 USD al mes · 150 USD al año (2 meses gratis)";
 const DIAS_PRUEBA = 7;
 const ACT = {
   oro:    { nom: "ORO",    sub: "XAU/USD" },

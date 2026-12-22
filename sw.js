@@ -1,5 +1,5 @@
 // Signal Order Flow · cache de la app (las señales siempre se leen en vivo de Firebase)
-var VERSION = 'sof-v1';
+var VERSION = 'sof-v2';
 var SHELL = ['./', './index.html', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
