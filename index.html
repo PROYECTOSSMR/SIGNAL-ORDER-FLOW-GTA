@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com; frame-src https://journal-trading-61c9d.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Signal Order Flow · Gold Trading Academy</title>
+<meta name="description" content="Señales de order flow + inteligencia artificial para oro, Nasdaq y EURUSD, en vivo.">
+<meta name="theme-color" content="#060912">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060912;--card:rgba(14,22,40,.72);--line:rgba(34,211,238,.18);--line2:rgba(255,255,255,.1);--tx:#e6f1ff;--mut:#8fa3c0;--ten:#4b5b78;
+  --cian:#22d3ee;--mag:#e879f9;--up:#34f5b5;--dn:#ff4d6d;--oro:#f5c451;--nada:#7c93b8;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--num:'Space Grotesk','Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;color:var(--tx);font:15px/1.5 var(--sans);min-height:100vh;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 520px at 90% -10%,rgba(232,121,249,.12),transparent 60%),radial-gradient(800px 500px at -10% 0%,rgba(34,211,238,.12),transparent 60%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),var(--bg)}
+.hide{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:12px}.marca img{width:42px;height:42px;border-radius:12px;box-shadow:0 0 22px rgba(34,211,238,.25)}
+.marca b{font:700 20px var(--num);letter-spacing:.02em}.marca b span{color:var(--cian)}.marca small{display:block;color:var(--mut);font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font:700 12.5px var(--sans);background:rgba(6,9,18,.6)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 10px var(--up)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:16px 0;padding:5px;border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.03)}
+.tab{background:none;border:0;color:var(--mut);font:700 14px var(--sans);padding:9px 15px;border-radius:12px;cursor:pointer}
+.tab:hover{color:var(--tx)}.tab.on{color:#04121a;background:linear-gradient(180deg,#67e8f9,#22d3ee);box-shadow:0 6px 20px -8px rgba(34,211,238,.8)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(14px);overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;background:linear-gradient(135deg,rgba(34,211,238,.55),transparent 35%,transparent 65%,rgba(232,121,249,.5));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.act{font:700 17px var(--num);letter-spacing:.04em}.act small{font:600 12px var(--mono);color:var(--mut);margin-left:6px;letter-spacing:0}
+.est{font:700 11.5px var(--mono);letter-spacing:.06em;display:inline-flex;align-items:center;gap:6px}
+.est i{width:7px;height:7px;border-radius:50%}
+.lin{height:1px;background:linear-gradient(90deg,rgba(34,211,238,.4),transparent);margin:12px 0}
+.top{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center}
+.ring{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ring::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#0a1222}
+.ring div{position:relative;z-index:1;text-align:center}.ring b{display:block;font:700 30px/1 var(--num)}.ring span{font:700 13px var(--sans);letter-spacing:.08em}
+.sig{font:800 26px/1.1 var(--num);letter-spacing:.01em}.sub{color:var(--mut);font-size:12.5px}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}.kv span{color:var(--mut);font:600 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;padding-top:3px}.kv b{font:600 14px var(--mono)}
+.badge{display:block;text-align:center;font:800 11.5px var(--sans);letter-spacing:.08em;padding:6px;border-radius:10px;margin-top:8px;border:1px solid}
+.tres{display:flex;height:9px;border-radius:5px;overflow:hidden;margin-top:12px;gap:2px}
+.tres div{height:100%}.tresL{display:flex;justify-content:space-between;font:600 12px var(--mono);margin-top:5px}
+.sec{font:800 10.5px var(--sans);letter-spacing:.12em;color:var(--cian);margin:14px 0 6px;display:flex;justify-content:space-between}
+.sec span{color:var(--mut);font-weight:600;letter-spacing:.02em}
+.bip{display:grid;grid-template-columns:104px 1fr 52px;align-items:center;gap:8px;font-size:12.5px;padding:2px 0}
+.bip .pista{position:relative;height:8px;background:rgba(30,41,64,.9);border-radius:3px}
+.bip .pista i{position:absolute;top:-2px;height:12px;border-radius:2px}
+.bip .pista::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mut)}
+.bip b{font:600 12.5px var(--mono);text-align:right}
+.hist{display:flex;align-items:center;height:40px;gap:1px;position:relative;margin-top:4px}
+.hist div{flex:1;position:relative;height:100%}
+.hist div i{position:absolute;left:0;right:0}
+.pie{font:500 11.5px var(--mono);color:var(--mut);margin-top:10px}
+.prox{font:600 12px var(--mono);color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line2);text-align:left;white-space:nowrap}
+th{font:800 10.5px var(--sans);letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+td.n{font-family:var(--mono);text-align:right}th.n{text-align:right}
+.tabla{overflow-x:auto}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--mut)}.ci{color:var(--cian)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font:800 14px var(--sans);cursor:pointer;color:#04121a;background:linear-gradient(180deg,#67e8f9,#22d3ee)}
+.btn.sec2{background:rgba(255,255,255,.06);color:var(--tx);border:1px solid var(--line2)}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:9px}
+.btn.rojo{background:rgba(255,77,109,.15);color:var(--dn);border:1px solid rgba(255,77,109,.4)}
+input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;color:var(--tx);font:500 15px var(--sans);margin:6px 0}
+input:focus{outline:2px solid var(--cian);outline-offset:1px}
+.login{max-width:410px;margin:8vh auto 0}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.04);margin:14px 0}
+.seg button{flex:1;background:none;border:0;color:var(--mut);font:700 14px var(--sans);padding:8px;border-radius:9px;cursor:pointer}.seg button.on{background:rgba(34,211,238,.15);color:var(--cian)}
+.err{color:var(--dn);font-size:13px;min-height:18px}
+.nota{color:var(--mut);font-size:12.5px;margin-top:16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0e1628;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-weight:700;z-index:9}
+.guia h3{font:700 16px var(--num);color:var(--cian);margin:18px 0 6px}.guia p,.guia li{color:#c6d3e6}
+@media(max-width:520px){.top{grid-template-columns:104px 1fr}.ring{width:104px;height:104px}.ring b{font-size:25px}.sig{font-size:22px}.wrap{padding:12px 12px 40px}.bip{grid-template-columns:92px 1fr 48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- cargando -->
+  <div id="cargando" class="login card" style="text-align:center">Cargando…</div>
+
+  <!-- login -->
+  <div id="login" class="login hide">
+    <div class="marca" style="justify-content:center;margin-bottom:10px"><img src="icon-192.png" alt=""><div><b>Signal <span>Order Flow</span></b><small>Gold Trading Academy</small></div></div>
+    <div class="card">
+      <div class="seg"><button id="lTIn" class="on">Entrar</button><button id="lTNew">Crear cuenta</button></div>
+      <input id="lUser" placeholder="Usuario" autocomplete="username" maxlength="20">
+      <input id="lPass" type="password" placeholder="Contraseña" autocomplete="current-password">
+      <div id="lNewBox" class="hide"><input id="lPass2" type="password" placeholder="Repite la contraseña" autocomplete="new-password">
+        <p class="mut" style="font-size:12.5px;margin:4px 0">Al crear tu cuenta tienes <b class="ci">7 días gratis</b>. Si ya tienes usuario del Journal o de IA Gold Signals, usa «Entrar».</p></div>
+      <div class="err" id="lErr"></div>
+      <button class="btn" id="lBtn" style="width:100%">Entrar</button>
+    </div>
+    <p class="nota" style="text-align:center">Herramienta educativa. No es recomendación de inversión.</p>
+  </div>
+
+  <!-- espera (sin suscripción) -->
+  <div id="espera" class="login hide">
+    <div class="card">
+      <h2 id="esT" style="font:700 22px var(--num);margin:4px 0 8px"></h2>
+      <p id="esM" class="mut"></p>
+      <p class="mut" id="esP" style="font-size:13px"></p>
+      <a class="btn" id="esW" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:12px">Activar por WhatsApp</a>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sec2" id="esR" style="flex:1">Ya pagué, revisar</button><button class="btn sec2" id="esS" style="flex:1">Salir</button></div>
+    </div>
+  </div>
+
+  <!-- app -->
+  <div id="app" class="hide">
+    <header>
+      <div class="marca"><img src="icon-192.png" alt=""><div><b>Signal <span>Order Flow</span></b><small id="hola">Gold Trading Academy</small></div></div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center"><span class="pill" id="vivo"><i></i><span>Conectando…</span></span></div>
+    </header>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-t="vivo">Señales en vivo</button>
+      <button class="tab" data-t="hist">Historial</button>
+      <button class="tab" data-t="guia">Cómo leerla</button>
+      <button class="tab" data-t="cuenta">Mi suscripción</button>
+      <button class="tab hide" data-t="admin" id="tAdm">Clientes</button>
+      <button class="tab" id="tSalir">Salir</button>
+    </nav>
+    <div id="bPrueba" class="card hide" style="margin-bottom:14px;border-color:var(--cian)"></div>
+    <section id="v-vivo"><div class="grid" id="cards"></div>
+      <p class="nota">Las lecturas se actualizan solas al cerrar cada vela. Herramienta educativa: no es recomendación de inversión. Una señal solo aparece cuando el modelo demostró ventaja en la prueba final; si no, verás «sin señal».</p></section>
+    <section id="v-hist" class="hide"><div class="card"><div class="sec">AVISOS RECIENTES <span>señales y observaciones</span></div><div class="tabla" id="histT"></div></div></section>
+    <section id="v-guia" class="hide"><div class="card guia" id="guia"></div></section>
+    <section id="v-cuenta" class="hide"><div class="card" id="cuenta"></div></section>
+    <section id="v-admin" class="hide"><div class="card"><div class="sec">CLIENTES <span id="admN"></span></div><div class="tabla" id="admT"></div></div></section>
+  </div>
+</div>
+<div id="toast" class="hide"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
